@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Marwa Fawzy Qabeel — AI/ML Engineer and Applied Data Scientist focused on reliable machine learning, evaluation, and imperfect real-world data.">
+  <meta property="og:title" content="Marwa Fawzy Qabeel | AI/ML Engineer">
+  <meta property="og:description" content="Reliable ML systems, careful evaluation, and practical data science."
+  >
+  <title>Marwa Fawzy Qabeel | AI/ML Engineer & Applied Data Scientist</title>
+  <link rel="icon" href="assets/avatar.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #f5f7ff;
+      --muted: #aab4cf;
+      --soft: #72809f;
+      --bg: #090d1c;
+      --bg-2: #11172a;
+      --panel: rgba(20, 28, 51, .82);
+      --panel-solid: #151d35;
+      --line: rgba(226, 235, 255, .13);
+      --cyan: #65e4ff;
+      --violet: #a88bff;
+      --coral: #ff9a7a;
+      --lime: #c4f37b;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      --radius: 24px;
+      --sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --display: "Space Grotesk", var(--sans);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 3%, rgba(101, 228, 255, .13), transparent 27rem),
+        radial-gradient(circle at 92% 13%, rgba(168, 139, 255, .14), transparent 29rem),
+        linear-gradient(180deg, var(--bg) 0%, #0d1325 54%, var(--bg) 100%);
+      font: 16px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 76%);
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--cyan); }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; border-radius: 10px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3, .brand { font-family: var(--display); }
+    h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1.1; letter-spacing: -.045em; margin-bottom: 12px; }
+    h3 { line-height: 1.25; letter-spacing: -.025em; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 100; background: linear-gradient(90deg, var(--cyan), var(--violet), var(--coral)); transform-origin: left; transform: scaleX(0); }
+
+    /* Navigation */
+    .nav-wrap { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(9, 13, 28, .76); backdrop-filter: blur(18px); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -.02em; white-space: nowrap; }
+    .brand-mark { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 8px; border-radius: 10px; color: var(--bg); background: linear-gradient(135deg, var(--cyan), var(--violet)); font-size: .9rem; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a { padding: 9px 11px; color: var(--muted); font-size: .93rem; border-radius: 10px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); background: rgba(255,255,255,.07); }
+    .menu { display: none; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: transparent; padding: 8px 10px; font-size: 1.1rem; }
+
+    /* Shared components */
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--cyan); text-transform: uppercase; letter-spacing: .17em; font-size: .72rem; font-weight: 700; }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
+    .muted { color: var(--muted); }
+    .soft { color: var(--soft); }
+    .gradient { background: linear-gradient(100deg, var(--cyan), var(--violet) 58%, var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 11px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: rgba(255,255,255,.055); font-weight: 700; font-size: .92rem; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .btn:hover { color: var(--ink); transform: translateY(-2px); border-color: rgba(101,228,255,.58); background: rgba(101,228,255,.12); }
+    .btn.primary { border-color: transparent; color: #08101d; background: linear-gradient(110deg, var(--cyan), #9be7ff); }
+    .btn.primary:hover { color: #08101d; background: linear-gradient(110deg, #9be7ff, var(--cyan)); }
+    .btn.small { min-height: 36px; padding: 7px 11px; font-size: .82rem; }
+    .section { padding: 96px 0 0; scroll-margin-top: 80px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 28px; }
+    .section-head p { max-width: 590px; margin-bottom: 0; color: var(--muted); }
+    .card { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(24,34,61,.9), rgba(13,19,38,.83)); box-shadow: var(--shadow); }
+    .card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 0 0, rgba(101,228,255,.12), transparent 30%); transition: opacity .25s ease; }
+    .card:hover::after { opacity: 1; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { display: inline-flex; padding: 4px 9px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; color: #d7def0; background: rgba(255,255,255,.055); font-size: .76rem; line-height: 1.3; }
+    .tag.cyan { color: #baf5ff; border-color: rgba(101,228,255,.3); background: rgba(101,228,255,.08); }
+    .tag.violet { color: #ded5ff; border-color: rgba(168,139,255,.3); background: rgba(168,139,255,.08); }
+    .tag.coral { color: #ffd1c5; border-color: rgba(255,154,122,.3); background: rgba(255,154,122,.08); }
+    .icon { width: 19px; height: 19px; fill: currentColor; flex: 0 0 auto; }
+
+    /* Hero */
+    .hero { min-height: calc(100vh - 72px); display: grid; align-items: center; padding: 82px 0 76px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); align-items: center; gap: 72px; }
+    .hero h1 { max-width: 800px; margin: 19px 0 22px; font-size: clamp(3.25rem, 8vw, 6.6rem); line-height: .98; letter-spacing: -.075em; }
+    .hero-copy { max-width: 680px; margin-bottom: 28px; color: var(--muted); font-size: clamp(1.05rem, 1.7vw, 1.24rem); }
+    .hero-copy strong { color: var(--ink); font-weight: 600; }
+    .hero-links { display: flex; gap: 16px; margin-top: 24px; }
+    .hero-links a { color: var(--muted); font-size: .9rem; }
+    .hero-links a:hover { color: var(--cyan); }
+    .portrait-card { width: min(100%, 390px); justify-self: end; padding: 17px; transform: rotate(2.5deg); background: linear-gradient(150deg, rgba(101,228,255,.2), rgba(168,139,255,.1) 48%, rgba(255,154,122,.18)); }
+    .portrait-frame { position: relative; overflow: hidden; aspect-ratio: .87; border-radius: 18px; background: #202a47; }
+    .portrait-frame::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 50%, rgba(7,10,24,.72)); }
+    .portrait-frame img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center top; filter: saturate(1.06); }
+    .portrait-caption { position: absolute; z-index: 2; right: 18px; bottom: 17px; left: 18px; display: flex; align-items: end; justify-content: space-between; gap: 10px; }
+    .portrait-caption strong { display: block; font: 700 1.2rem/1.1 var(--display); }
+    .portrait-caption span { color: #cbd5ef; font-size: .78rem; }
+    .availability { display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid rgba(196,243,123,.27); border-radius: 999px; color: var(--lime); background: rgba(196,243,123,.08); font-size: .75rem; white-space: nowrap; }
+    .availability i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 5px rgba(196,243,123,.12); }
+    .hero-orb { position: absolute; z-index: -1; width: 360px; height: 360px; right: -120px; bottom: 3%; border-radius: 50%; background: radial-gradient(circle, rgba(255,154,122,.13), transparent 68%); filter: blur(4px); }
+
+    /* Stats and about */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 34px; }
+    .stat { padding: 18px 19px; border: 1px solid var(--line); border-radius: 17px; background: rgba(255,255,255,.035); }
+    .stat strong { display: block; margin-bottom: 4px; color: var(--ink); font: 700 clamp(1.5rem, 3vw, 2.1rem)/1.1 var(--display); }
+    .stat span { color: var(--muted); font-size: .8rem; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; }
+    .about-copy, .focus-card { padding: 28px; }
+    .about-copy p { color: var(--muted); font-size: 1.04rem; }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .focus-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .focus-list li { display: flex; align-items: start; gap: 12px; color: var(--muted); }
+    .focus-list b { display: block; margin-bottom: 2px; color: var(--ink); }
+    .focus-icon { display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 auto; border-radius: 10px; color: var(--bg); background: linear-gradient(135deg, var(--cyan), var(--violet)); font-size: .85rem; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .skill-card { padding: 23px; }
+    .skill-card h3 { margin: 0 0 10px; font-size: 1.12rem; }
+    .skill-card p { min-height: 48px; margin-bottom: 16px; color: var(--muted); font-size: .9rem; }
+    .skill-card:nth-child(2) { background: linear-gradient(145deg, rgba(46,37,80,.78), rgba(13,19,38,.86)); }
+    .skill-card:nth-child(3) { background: linear-gradient(145deg, rgba(55,36,48,.78), rgba(13,19,38,.86)); }
+
+    /* Projects */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .filter { border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; color: var(--muted); background: rgba(255,255,255,.035); font: inherit; font-size: .82rem; cursor: pointer; }
+    .filter:hover, .filter.selected { color: var(--bg); border-color: transparent; background: var(--cyan); }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .project-card { display: flex; flex-direction: column; min-height: 355px; padding: 23px; }
+    .project-top { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+    .project-number { color: var(--soft); font: 600 .78rem var(--display); }
+    .project-card h3 { margin: 13px 0 11px; font-size: 1.2rem; }
+    .project-card p { color: var(--muted); font-size: .9rem; }
+    .project-card ul { margin: 0 0 18px; padding-left: 18px; color: var(--muted); font-size: .87rem; }
+    .project-card li { margin: 5px 0; }
+    .project-footer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: auto; padding-top: 12px; }
+    .project-card[data-color="cyan"] { border-top: 3px solid var(--cyan); }
+    .project-card[data-color="violet"] { border-top: 3px solid var(--violet); }
+    .project-card[data-color="coral"] { border-top: 3px solid var(--coral); }
+    .project-card.hidden { display: none; }
+
+    /* Experience */
+    .timeline { position: relative; display: grid; gap: 17px; }
+    .timeline::before { content: ""; position: absolute; top: 12px; bottom: 12px; left: 10px; width: 1px; background: linear-gradient(var(--cyan), var(--violet), transparent); }
+    .job { position: relative; display: grid; grid-template-columns: 30px 1fr; gap: 18px; }
+    .job-dot { position: relative; z-index: 1; width: 21px; height: 21px; margin-top: 24px; border: 5px solid var(--bg); border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 1px rgba(101,228,255,.7), 0 0 18px rgba(101,228,255,.45); }
+    .job:nth-child(2) .job-dot { background: var(--violet); box-shadow: 0 0 0 1px rgba(168,139,255,.7), 0 0 18px rgba(168,139,255,.45); }
+    .job:nth-child(3) .job-dot { background: var(--coral); box-shadow: 0 0 0 1px rgba(255,154,122,.7), 0 0 18px rgba(255,154,122,.45); }
+    .job:nth-child(4) .job-dot { background: var(--lime); box-shadow: 0 0 0 1px rgba(196,243,123,.7), 0 0 18px rgba(196,243,123,.35); }
+    .job-body { padding: 23px 25px; }
+    .job-head { display: flex; align-items: start; justify-content: space-between; gap: 20px; }
+    .job h3 { margin: 0 0 3px; font-size: 1.18rem; }
+    .job-org { color: var(--cyan); font-size: .87rem; }
+    .job-time { color: var(--soft); font-size: .82rem; text-align: right; white-space: nowrap; }
+    .job ul { margin: 16px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; }
+    .job li { margin: 7px 0; }
+
+    /* Education and certificates */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .education-card, .cert-card { padding: 25px; }
+    .education-card h3, .cert-card h3 { margin: 0 0 4px; font-size: 1.16rem; }
+    .school { color: var(--cyan); font-size: .88rem; }
+    .details { margin-top: 20px; }
+    .details summary { cursor: pointer; color: var(--ink); font-weight: 700; }
+    .details summary::marker { color: var(--cyan); }
+    .course-list { display: grid; gap: 7px; margin: 15px 0 0; padding: 0; list-style: none; }
+    .course-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 10px; color: var(--muted); background: rgba(255,255,255,.045); font-size: .82rem; }
+    .grade { color: var(--lime); font-weight: 700; white-space: nowrap; }
+    .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 15px; }
+    .cert-mini { display: flex; min-height: 112px; flex-direction: column; justify-content: space-between; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.035); }
+    .cert-mini strong { font: 600 .92rem/1.3 var(--display); }
+    .cert-mini span { color: var(--muted); font-size: .78rem; }
+    .cert-mini a { color: var(--cyan); font-size: .78rem; font-weight: 700; }
+
+    /* Contact and footer */
+    .contact-card { display: grid; grid-template-columns: 1.1fr .9fr; gap: 25px; align-items: center; padding: 34px; background: radial-gradient(circle at 90% 10%, rgba(168,139,255,.2), transparent 25rem), linear-gradient(120deg, rgba(32,48,82,.92), rgba(18,23,46,.92)); }
+    .contact-card h2 { margin-bottom: 9px; }
+    .contact-card p { max-width: 620px; color: var(--muted); }
+    .contact-details { display: grid; gap: 8px; justify-items: end; }
+    .contact-details a { color: #dfe7fb; font-size: .9rem; }
+    .contact-details a:hover { color: var(--cyan); }
+    footer { padding: 55px 0 35px; color: var(--soft); font-size: .82rem; }
+    footer .container { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .contact-card { grid-template-columns: 1fr; }
+      .portrait-card { justify-self: start; width: min(100%, 340px); }
+      .skills-grid, .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-details { justify-items: start; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 28px, 1160px); }
+      nav { min-height: 63px; }
+      .menu { display: block; }
+      .nav-links { display: none; position: absolute; top: 62px; right: 14px; left: 14px; flex-direction: column; align-items: stretch; padding: 8px; border: 1px solid var(--line); border-radius: 15px; background: rgba(14, 20, 39, .97); box-shadow: var(--shadow); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 13px; }
+      .hero { min-height: auto; padding: 68px 0 55px; }
+      .hero h1 { font-size: clamp(3.1rem, 15vw, 5rem); }
+      .stats, .skills-grid, .projects-grid, .two-col { grid-template-columns: 1fr; }
+      .stats { gap: 8px; }
+      .stat { padding: 14px; }
+      .section { padding-top: 70px; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 13px; }
+      .job-head { display: block; }
+      .job-time { margin-top: 5px; text-align: left; }
+      .job-body { padding: 20px 18px; }
+      .cert-grid { grid-template-columns: 1fr 1fr; }
+      .contact-card { padding: 25px 20px; }
+      footer .container { display: block; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <header class="nav-wrap">
+    <nav class="container" aria-label="Primary navigation">
+      <a class="brand" href="#top"><span class="brand-mark">M</span>Marwa Qabeel</a>
+      <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-orb" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">AI / ML Engineer · Applied Data Scientist</span>
+          <h1>Making messy data <span class="gradient">trustworthy.</span></h1>
+          <p class="hero-copy">I build and evaluate machine-learning systems with a focus on <strong>reliable experiments, clear metrics, and practical impact</strong> when the data is incomplete, noisy, or changing.</p>
+          <div class="buttons">
+            <a class="btn primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+            <a class="btn" href="assets/Marwa_Qabeel_Resume.pdf">Download résumé <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-links" aria-label="Social links">
+            <a href="https://github.com/MarwaQabeel" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/marwaqabeel" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="mailto:mqabeel3@gatech.edu">Email ↗</a>
+          </div>
+        </div>
+        <div class="card portrait-card">
+          <div class="portrait-frame">
+            <img src="assets/avatar.jpg" alt="Portrait of Marwa Fawzy Qabeel" width="500" height="575">
+            <div class="portrait-caption">
+              <div><strong>Marwa Fawzy Qabeel</strong><span>Qena, Egypt · Remote</span></div>
+              <span class="availability"><i></i> Open to opportunities</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" aria-label="Highlights">
+      <div class="stats">
+        <div class="stat"><strong>7+ years</strong><span>ML evaluation & technical review</span></div>
+        <div class="stat"><strong>2026</strong><span>LLM benchmark development</span></div>
+        <div class="stat"><strong>4 areas</strong><span>ML · NLP · time series · evaluation</span></div>
+        <div class="stat"><strong>Georgia Tech</strong><span>M.S. Computer Science · 2026</span></div>
+      </div>
+    </section>
+
+    <section class="section container" id="about">
+      <div class="section-head">
+        <div><span class="eyebrow">A little context</span><h2>Technical work with a <span class="gradient">human measure.</span></h2></div>
+        <p>My work sits between building models and checking whether their results deserve to be trusted.</p>
+      </div>
+      <div class="about-grid">
+        <article class="card about-copy">
+          <p>I am an AI/ML Engineer and Applied Data Scientist with more than seven years of experience evaluating machine-learning workflows, improving model reliability, and supporting reproducible data-science work.</p>
+          <p>Recently, I have been developing LLM evaluation benchmarks with deterministic verifiers, hidden tests, Dockerized environments, and calibration workflows. Earlier work includes product analytics at Mozilla/Firefox, technical review and mentoring at Udacity, and research projects in NLP, computer vision, fairness, and time-series modeling.</p>
+          <div class="tag-list"><span class="tag cyan">Python + SQL</span><span class="tag violet">Model evaluation</span><span class="tag coral">Reproducibility</span><span class="tag">Technical communication</span></div>
+        </article>
+        <aside class="card focus-card">
+          <span class="eyebrow">What I bring</span>
+          <ul class="focus-list">
+            <li><span class="focus-icon">01</span><div><b>Reliable evaluation</b>Leakage checks, valid splits, baselines, metrics, and error analysis.</div></li>
+            <li><span class="focus-icon">02</span><div><b>Practical engineering</b>Clean data pipelines, tests, Dockerized tasks, and maintainable artifacts.</div></li>
+            <li><span class="focus-icon">03</span><div><b>Clear decisions</b>Technical findings translated into useful guidance for teams and learners.</div></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section container" id="skills">
+      <div class="section-head">
+        <div><span class="eyebrow">Toolkit</span><h2>What I work with</h2></div>
+        <p>Tools are only useful when they support sound reasoning, repeatable experiments, and understandable results.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="card skill-card"><h3>Machine learning</h3><p>From classification and forecasting to anomaly detection and diagnostics.</p><div class="tag-list"><span class="tag cyan">scikit-learn</span><span class="tag cyan">PyTorch</span><span class="tag cyan">TensorFlow</span><span class="tag">RNNs / CNNs</span><span class="tag">YOLO / SSD</span><span class="tag">Feature engineering</span><span class="tag">Cross-validation</span><span class="tag">A/B testing</span></div></article>
+        <article class="card skill-card"><h3>NLP & LLM evaluation</h3><p>Text processing and evaluation tasks that make model behavior measurable.</p><div class="tag-list"><span class="tag violet">Transformers</span><span class="tag violet">BERT</span><span class="tag violet">Text classification</span><span class="tag">LLM evaluation</span><span class="tag">JSON validation</span><span class="tag">Arabic normalization</span></div></article>
+        <article class="card skill-card"><h3>Data & analytics</h3><p>Turning raw information into analysis that supports a clear decision.</p><div class="tag-list"><span class="tag coral">Python</span><span class="tag coral">NumPy / pandas</span><span class="tag">SciPy</span><span class="tag">SQL</span><span class="tag">MySQL / PostgreSQL</span><span class="tag">BigQuery</span><span class="tag">Tableau / Power BI</span><span class="tag">Advanced Excel</span></div></article>
+        <article class="card skill-card"><h3>Quality & evaluation</h3><p>Finding defects before they become misleading conclusions or unstable systems.</p><div class="tag-list"><span class="tag cyan">Data validation</span><span class="tag">Leakage prevention</span><span class="tag">Metric selection</span><span class="tag">Robustness checks</span><span class="tag">Hidden tests</span><span class="tag">Acceptance testing</span></div></article>
+        <article class="card skill-card"><h3>Engineering tools</h3><p>Production-minded workflows for experiments, review, and collaboration.</p><div class="tag-list"><span class="tag violet">Git / GitHub</span><span class="tag violet">Docker</span><span class="tag">Jupyter</span><span class="tag">VS Code / PyCharm</span><span class="tag">Flask APIs</span><span class="tag">JavaScript / R</span><span class="tag">MongoDB</span><span class="tag">ETL support</span></div></article>
+        <article class="card skill-card"><h3>Cloud & deployment</h3><p>Cloud-aware workflows for analysis, dashboards, APIs, and reproducible delivery.</p><div class="tag-list"><span class="tag coral">AWS</span><span class="tag coral">Azure</span><span class="tag">Google Cloud</span><span class="tag">BigQuery</span><span class="tag">Flask</span><span class="tag">Docker</span><span class="tag">MLOps</span><span class="tag">GitHub</span></div></article>
+      </div>
+    </section>
+
+    <section class="section container" id="projects">
+      <div class="section-head">
+        <div><span class="eyebrow">Selected work</span><h2>Projects built around <span class="gradient">real questions.</span></h2></div>
+        <p>Explore projects where the central challenge was not only prediction, but also reliability, visibility, fairness, or interpretation.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter selected" data-filter="all" type="button">All work</button>
+        <button class="filter" data-filter="reliability" type="button">Reliability</button>
+        <button class="filter" data-filter="nlp" type="button">NLP</button>
+        <button class="filter" data-filter="impact" type="button">Impact & fairness</button>
+        <button class="filter" data-filter="vision" type="button">Computer vision</button>
+      </div>
+      <div class="projects-grid">
+        <article class="card project-card" data-category="reliability" data-color="cyan"><div class="project-top"><span class="eyebrow">01 · Reliability</span><span class="project-number">2025–26</span></div><h3>Leakage-Safe Oilfield Event Classification</h3><p>A reliable evaluation pipeline for the 3W Digital Oilfield Dataset, designed to test generalization to unseen wells.</p><ul><li>Grouped splits and repeated group holdouts by well.</li><li>Robust features for missing and noisy signals.</li><li>Diagnostics focused on trustworthy performance estimates.</li></ul><div class="project-footer"><span class="tag cyan">Time series</span><span class="tag">Distribution shift</span><a class="btn small" href="https://github.com/MarwaQabeel/3w-digital-oilfield-ml" target="_blank" rel="noopener">Repository ↗</a></div></article>
+        <article class="card project-card" data-category="nlp" data-color="violet"><div class="project-top"><span class="eyebrow">02 · NLP + trends</span><span class="project-number">2023</span></div><h3>Geo-Temporal Depression Signal Modeling</h3><p>A BERT and time-series framework for exploring regional visibility signals from Twitter data with incomplete location coverage.</p><ul><li>Filtered to reliable region metadata.</li><li>Combined heat maps with time-trend views.</li><li>Designed communication for non-technical stakeholders.</li></ul><div class="project-footer"><span class="tag violet">BERT</span><span class="tag">Time series</span><a class="btn small" href="https://github.com/MarwaQabeel/Time-series-analysis-of-geographic-depression-scores-on-Twitter-using-BERT" target="_blank" rel="noopener">Repository ↗</a><a class="btn small" href="https://github.com/MarwaQabeel/Time-series-analysis-of-geographic-depression-scores-on-Twitter-using-BERT/blob/master/DOC/team013report.pdf" target="_blank" rel="noopener">Report ↗</a></div></article>
+        <article class="card project-card" data-category="impact" data-color="coral"><div class="project-top"><span class="eyebrow">03 · Responsible ML</span><span class="project-number">2024–25</span></div><h3>Fairness-Aware Educational Data Mining</h3><p>Adversarial modeling and interpretability work focused on more equitable predictive analytics for underrepresented students.</p><ul><li>Reported about 15% improvement in equity without measured accuracy loss.</li><li>Used fairness-aware measures and SHAP/LIME-style interpretability.</li><li>Tested robustness when sensitive attributes change.</li></ul><div class="project-footer"><span class="tag coral">Fairness</span><span class="tag">Adversarial ML</span><a class="btn small" href="https://github.com/MarwaQabeel/Optimizing-EDM-and-LA-to-Enhance-Equity-for-Underrepresented-Students" target="_blank" rel="noopener">Repository ↗</a><a class="btn small" href="https://github.com/MarwaQabeel/Optimizing-EDM-and-LA-to-Enhance-Equity-for-Underrepresented-Students/blob/master/Final_Paper___mqabeel3.pdf" target="_blank" rel="noopener">Paper ↗</a></div></article>
+        <article class="card project-card" data-category="nlp" data-color="violet"><div class="project-top"><span class="eyebrow">04 · NLP</span><span class="project-number">2023</span></div><h3>Fake News Detection with Deep Neural Networks</h3><p>Deep-learning experiments comparing recurrent models and transformer-based approaches for news classification.</p><ul><li>Reported 99.5% accuracy in the project evaluation.</li><li>Compared RNN/LSTM, BERT, and GPT-2 approaches.</li><li>Documented the work in a technical paper and repository.</li></ul><div class="project-footer"><span class="tag violet">BERT</span><span class="tag">GPT-2</span><a class="btn small" href="https://github.com/MarwaQabeel/Detecting-Fake-News-using-Deep-Neural-Networks" target="_blank" rel="noopener">Repository ↗</a><a class="btn small" href="https://github.com/MarwaQabeel/Detecting-Fake-News-using-Deep-Neural-Networks/blob/master/Detecting_Fake_News_using_Deep_Neural_Networks___Paper.pdf" target="_blank" rel="noopener">Paper ↗</a></div></article>
+        <article class="card project-card" data-category="vision" data-color="cyan"><div class="project-top"><span class="eyebrow">05 · Computer vision</span><span class="project-number">2019</span></div><h3>Disease Detection from Chest X-rays</h3><p>A CNN-based detection and localization project using the ChestX-ray8 dataset to support clinical image review.</p><ul><li>Built image classification experiments.</li><li>Added localization to make outputs more useful to reviewers.</li><li>Focused on an interpretable visual workflow.</li></ul><div class="project-footer"><span class="tag cyan">CNN</span><span class="tag">Localization</span><a class="btn small" href="https://github.com/SGNovice/Disease-detection-using-chest-xrays/" target="_blank" rel="noopener">Repository ↗</a></div></article>
+        <article class="card project-card" data-category="impact" data-color="coral"><div class="project-top"><span class="eyebrow">06 · Analytics</span><span class="project-number">2025</span></div><h3>Amazon Q KPI Dashboard</h3><p>An executive-facing QuickSight dashboard exploring how natural-language questions can make business metrics easier to access.</p><ul><li>Configured topics and Q Bar queries.</li><li>Built a focused KPI view for decision-makers.</li><li>Refined responses for concise, useful insights.</li></ul><div class="project-footer"><span class="tag coral">AWS</span><span class="tag">QuickSight</span><span class="tag">Amazon Q</span></div></article>
+      </div>
+    </section>
+
+    <section class="section container" id="experience">
+      <div class="section-head"><div><span class="eyebrow">Experience</span><h2>From benchmarks to <span class="gradient">better decisions.</span></h2></div><p>Roles that combine engineering, evaluation, mentoring, and product-oriented analysis.</p></div>
+      <div class="timeline">
+        <article class="job"><span class="job-dot" aria-hidden="true"></span><div class="card job-body"><div class="job-head"><div><h3>LLM Evaluation & Benchmark Developer</h3><div class="job-org">LILT / Terminal-Bench · Independent Contractor</div></div><div class="job-time">Remote · 2026</div></div><ul><li>Built multilingual LLM-agent benchmark tasks with Dockerized environments, deterministic Python verifiers, hidden tests, oracle solutions, and calibration workflows.</li><li>Designed structured tasks for JSON validation, Arabic text normalization, structured extraction, evidence preservation, failure routing, and instruction following.</li><li>Analyzed verifier failures, exception patterns, task difficulty, and reviewer feedback to improve benchmark quality.</li></ul></div></article>
+        <article class="job"><span class="job-dot" aria-hidden="true"></span><div class="card job-body"><div class="job-head"><div><h3>Machine Learning Engineer · Evaluation & QA</h3><div class="job-org">Udacity · Contract</div></div><div class="job-time">Remote · Jan 2019 – Present</div></div><ul><li>Verified end-to-end ML pipelines by reproducing results and validating preprocessing, training logic, evaluation methodology, and conclusions against requirements.</li><li>Reviewed Data Analyst and Business Analytics projects with an average turnaround under 24 hours and 4.8/5 learner CSAT across 100+ sessions and webinars.</li><li>Audited metric alignment, data splits, leakage risks, baseline comparisons, robustness checks, and error analysis; created reusable feedback templates that reduced review time by about 30%.</li></ul></div></article>
+        <article class="job"><span class="job-dot" aria-hidden="true"></span><div class="card job-body"><div class="job-head"><div><h3>Technical Interviewing & Calibration Support</h3><div class="job-org">Udacity · Contract</div></div><div class="job-time">Remote · 2021 – Present</div></div><ul><li>Assessed mentor candidates for machine-learning depth, code reasoning, problem solving, and evaluation judgment.</li><li>Documented gold-standard review patterns, common defect categories, and consistent acceptance criteria to support onboarding and calibration.</li></ul></div></article>
+        <article class="job"><span class="job-dot" aria-hidden="true"></span><div class="card job-body"><div class="job-head"><div><h3>Data Science Intern</h3><div class="job-org">Mozilla / Firefox</div></div><div class="job-time">Remote · Sep 2019 – Mar 2020</div></div><ul><li>Supported a retention-propensity modeling prototype using Python and SQL in BigQuery, including feature engineering and offline evaluation.</li><li>Built cohort-based queries and dashboard-ready summaries, and supported success metrics and experiment readouts with product partners.</li></ul></div></article>
+      </div>
+    </section>
+
+    <section class="section container" id="education">
+      <div class="section-head"><div><span class="eyebrow">Education</span><h2>Learning with <span class="gradient">purpose.</span></h2></div><p>A computer-science graduate path grounded in machine learning, statistical methods, algorithms, and applied modeling.</p></div>
+      <div class="two-col">
+        <article class="card education-card"><span class="tag cyan">Expected Dec 2026</span><h3>Master of Science in Computer Science</h3><div class="school">Georgia Institute of Technology · Machine Learning</div><p class="muted">Jan 2021 – Expected Dec 2026 · Atlanta, GA, USA</p><div class="tag-list"><span class="tag">Machine learning</span><span class="tag">Statistical methods</span><span class="tag">Algorithms</span><span class="tag">Applied modeling</span></div></article>
+        <article class="card education-card"><span class="tag violet">2010</span><h3>Bachelor of Science in Biology</h3><div class="school">South Valley University</div><p class="muted">Sep 2005 – Jul 2010 · Qena, Egypt</p><p class="muted">A scientific foundation that complements my later work in data, modeling, and health-related computer vision.</p></article>
+      </div>
+    </section>
+
+    <section class="section container" id="certificates">
+      <div class="section-head"><div><span class="eyebrow">Credentials</span><h2>Evidence of continuous <span class="gradient">learning.</span></h2></div><p>Selected certificates, nanodegrees, and current professional development.</p></div>
+      <div class="two-col">
+        <article class="card cert-card"><span class="tag coral">In progress · planned Aug 2026</span><h3>Microsoft Azure Data Scientist Associate</h3><div class="school">DP-100</div><p class="muted">Professional certification preparation in Azure data science workflows.</p><div class="tag-list"><span class="tag">Azure ML</span><span class="tag">Model deployment</span><span class="tag">Data science workflows</span></div></article>
+        <article class="card cert-card"><span class="tag cyan">UC San Diego · Coursera</span><h3>Data Structures & Algorithms</h3><p class="muted">Specialization certificate with verified course results.</p><details class="details"><summary>View coursework and grades</summary><ul class="course-list"><li><span>Algorithmic Toolbox</span><span class="grade">97.4%</span></li><li><span>Data Structures</span><span class="grade">82.4%</span></li><li><span>Algorithms on Graphs</span><span class="grade">100%</span></li><li><span>Algorithms on Strings</span><span class="grade">85.1%</span></li><li><span>Advanced Algorithms & Complexity</span><span class="grade">92.4%</span></li><li><span>Genome Assembly Challenge</span><span class="grade">84.6%</span></li></ul><p><a class="btn small" href="https://coursera.org/share/3d915db4303a0b4b5b54d313df7f2eb4" target="_blank" rel="noopener">Verify specialization ↗</a></p></details></article>
+        <article class="card cert-card"><span class="tag violet">UC San Diego · Coursera</span><h3>Discrete Mathematics for Computer Science</h3><p class="muted">Specialization certificate with verified course results.</p><details class="details"><summary>View coursework and grades</summary><ul class="course-list"><li><span>Mathematical Thinking in CS</span><span class="grade">99.5%</span></li><li><span>Combinatorics & Probability</span><span class="grade">100%</span></li><li><span>Introduction to Graph Theory</span><span class="grade">98.0%</span></li><li><span>Number Theory & Cryptography</span><span class="grade">99.8%</span></li><li><span>Delivery Problem</span><span class="grade">100%</span></li></ul><p><a class="btn small" href="https://coursera.org/share/576f499c1ff93fa479f077e604ac1e2b" target="_blank" rel="noopener">Verify specialization ↗</a></p></details></article>
+      </div>
+      <div class="cert-grid" aria-label="Udacity nanodegrees">
+        <article class="cert-mini"><strong>Data Analyst Nanodegree</strong><span>Udacity</span><a href="https://github.com/MarwaQabeel/Udacity-Data-Analyst-Nanodegree" target="_blank" rel="noopener">Projects & certificate ↗</a></article>
+        <article class="cert-mini"><strong>Deep Learning Nanodegree</strong><span>Udacity</span><a href="https://github.com/MarwaQabeel/Udacity-Deep-Learning-Nanodegree" target="_blank" rel="noopener">Projects & certificate ↗</a></article>
+        <article class="cert-mini"><strong>Computer Vision Nanodegree</strong><span>Udacity</span><a href="https://github.com/MarwaQabeel/Udacity-Computer-Vision-Nanodegree" target="_blank" rel="noopener">Projects & certificate ↗</a></article>
+        <article class="cert-mini"><strong>Data Structures & Algorithms</strong><span>Udacity</span><a href="https://github.com/MarwaQabeel/Data-Structures-and-Algorithms-Nanodegree" target="_blank" rel="noopener">Projects & certificate ↗</a></article>
+        <article class="cert-mini"><strong>Data Foundations Nanodegree</strong><span>Udacity</span><a href="https://github.com/MarwaQabeel/Udacity-Data-Foundations-Nanodegree" target="_blank" rel="noopener">Projects & certificate ↗</a></article>
+        <article class="cert-mini"><strong>Intro to Self-Driving Cars</strong><span>Udacity</span><a href="https://confirm.udacity.com/YQSMPUQ2" target="_blank" rel="noopener">View certificate ↗</a></article>
+      </div>
+      <div class="cert-grid" aria-label="Additional education and certificates">
+        <article class="cert-mini"><strong>Data Structures & Algorithms in Java</strong><span>UC San Diego Extension · 2020</span><span>Online coursework</span></article>
+        <article class="cert-mini"><strong>Discrete Mathematics</strong><span>UC San Diego Extension · 2020</span><span>Online coursework</span></article>
+        <article class="cert-mini"><strong>Introduction to Computer Science & Programming with Python</strong><span>Charter Oak State College · 2020</span><span>Online coursework</span></article>
+      </div>
+      <div class="tag-list" style="margin-top:18px"><span class="tag">Arabic · Native proficiency</span><span class="tag">English · Professional working proficiency</span><span class="tag">Algorithms & data structures</span></div>
+    </section>
+
+    <section class="section container" id="contact">
+      <div class="card contact-card"><div><span class="eyebrow">Let’s connect</span><h2>Have a difficult data problem?</h2><p>Tell me what you are building, evaluating, or trying to understand. I am interested in work involving machine learning, data quality, evaluation, benchmarks, and clear technical communication.</p><div class="buttons"><a class="btn primary" href="mailto:mqabeel3@gatech.edu">Email Marwa ↗</a><a class="btn" href="assets/Marwa_Qabeel_Resume.pdf">View résumé ↓</a></div></div><div class="contact-details"><a href="mailto:mqabeel3@gatech.edu">mqabeel3@gatech.edu</a><a href="tel:+201006535689">+20 100 653 5689</a><a href="https://www.linkedin.com/in/marwaqabeel" target="_blank" rel="noopener">linkedin.com/in/marwaqabeel ↗</a><a href="https://github.com/MarwaQabeel" target="_blank" rel="noopener">github.com/MarwaQabeel ↗</a><a href="https://marwaqabeel.github.io" target="_blank" rel="noopener">marwaqabeel.github.io ↗</a></div></div>
+    </section>
+  </main>
+
+  <footer><div class="container"><span>© <span id="year"></span> Marwa Fawzy Qabeel</span><span>Built with curiosity, care, and a few well-tested models.</span></div></footer>
+
+  <script>
+    const menu = document.getElementById('menu');
+    const links = document.getElementById('nav-links');
+    menu.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      menu.setAttribute('aria-expanded', String(open));
+    });
+    links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      links.classList.remove('open');
+      menu.setAttribute('aria-expanded', 'false');
+    }));
+
+    const progress = document.getElementById('progress');
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    const filters = document.querySelectorAll('.filter');
+    const cards = document.querySelectorAll('.project-card');
+    filters.forEach(filter => filter.addEventListener('click', () => {
+      filters.forEach(item => item.classList.remove('selected'));
+      filter.classList.add('selected');
+      const selected = filter.dataset.filter;
+      cards.forEach(card => card.classList.toggle('hidden', selected !== 'all' && card.dataset.category !== selected));
+    }));
+
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const navLinks = [...document.querySelectorAll('.nav-links a')];
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+    }), { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+    sections.forEach(section => observer.observe(section));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
