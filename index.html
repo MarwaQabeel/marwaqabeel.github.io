@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#0b1220">
   <meta name="description" content="Marwa Fawzy Qabeel — AI/ML Engineer and Applied Data Scientist focused on reliable machine learning, evaluation, and imperfect real-world data.">
   <meta property="og:title" content="Marwa Fawzy Qabeel | AI/ML Engineer">
   <meta property="og:description" content="Reliable ML systems, careful evaluation, and practical data science."
@@ -279,6 +279,98 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+
+    /* Visual refinement */
+    :root {
+      --bg: #0b1220;
+      --bg-2: #111a2c;
+      --panel-solid: #152034;
+      --muted: #bcc9dc;
+      --soft: #98a8c1;
+      --line: rgba(201, 220, 245, .16);
+      --cyan: #78e2e5;
+      --shadow: 0 18px 42px rgba(0,0,0,.15);
+      --radius: 18px;
+    }
+    body {
+      background: radial-gradient(ellipse at 12% 0%,rgba(54,150,174,.13),transparent 32rem), linear-gradient(180deg,#0b1220,#101a2b 50%,#0b1220);
+    }
+    body::before { opacity: .12; }
+    .nav-wrap { background: rgba(11,18,32,.94); }
+    .brand-mark { color: #0b1220; background: var(--cyan); border-radius: 8px; }
+    .gradient { background: linear-gradient(105deg,#8bf0e5,#a6c8ff); background-clip: text; -webkit-background-clip:text; color:transparent; }
+    .progress { background: var(--cyan); }
+    .hero { min-height: auto; padding: 56px 0 36px; }
+    .hero-grid { grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr); gap:clamp(32px,6vw,86px); }
+    .hero-orb { display:none; }
+    .hero-location { display:inline-flex; align-items:center; gap:9px; color:var(--muted); font-size:.88rem; font-weight:600; }
+    .location-dot { width:8px; height:8px; flex:none; border-radius:50%; background:var(--cyan); }
+    .hero h1 { font-size:clamp(3.3rem,5.9vw,5.3rem); line-height:.99; margin:22px 0 16px; letter-spacing:-.06em; }
+    .hero-position { font:600 clamp(1.15rem,2.1vw,1.65rem)/1.4 var(--display); margin:0 0 16px; color:var(--ink); }
+    .hero-copy { max-width: 62ch; font-size:1.05rem; line-height:1.7; margin-bottom:24px; }
+    .hero-links { margin-top:20px; flex-wrap:wrap; }
+    .btn { border-radius:9px; }
+    .btn.primary { background:var(--cyan); }
+    .btn.primary:hover { background:#a2fcf3; }
+    .portrait-card { width:min(100%,380px); padding:10px; transform:none; background:#151f31; justify-self:end; border-radius:20px; }
+    .portrait-frame { aspect-ratio: 5/5.4; border-radius:12px; }
+    .portrait-frame::before { display:none; }
+    .portrait-frame img { object-position:center top; filter:none; }
+    .portrait-caption { position:static; padding:16px 7px 6px; align-items:center; gap:8px; }
+    .portrait-caption strong { font-size:.96rem; }
+    .portrait-caption span { font-size:.77rem; }
+    .portrait-caption .availability { color:var(--lime); font-size:.71rem; }
+    .stats { margin-top:12px; gap:1px; padding:1px; border-radius:15px; background:var(--line); overflow:hidden; }
+    .stat { border:0; border-radius:0; background:#111c2e; padding:20px; }
+    .stat strong { font-size:clamp(1.4rem,2.5vw,1.9rem); }
+    .stat span { display:block; line-height:1.4; }
+    .section { padding-top:78px; scroll-margin-top:32px; }
+    .section-head { margin-bottom:22px; align-items:center; }
+    .section-head h2 { margin-bottom:0; font-size:clamp(1.8rem,3vw,2.45rem); letter-spacing:-.038em; }
+    .section-head p { max-width:49ch; font-size:.95rem; }
+    .card { background:linear-gradient(140deg,#162237,#101a2b); }
+    .card:hover::after { opacity:.3; }
+    .agent-study { background:linear-gradient(125deg,#172a3e,#151d32); padding:clamp(22px,3vw,34px); gap:20px 40px; }
+    .study-figure { background:rgba(5,12,24,.24); border:1px solid var(--line); border-radius:12px; padding:22px; }
+    .study-figure figcaption { margin-bottom:14px; }
+    .study-more { padding-top:13px; }
+    .project-card:not(.agent-study) { min-height:320px; }
+    .project-card:not(.agent-study) .project-footer { align-content:start; }
+    .project-number { white-space:nowrap; }
+    .filter { min-height:38px; }
+    .skill-card:nth-child(2), .skill-card:nth-child(3) { background:linear-gradient(140deg,#162237,#101a2b); }
+    .focus-list { margin-top:13px; }
+    .focus-icon { background:rgba(120,226,229,.12); color:var(--cyan); }
+    .contact-card { background:linear-gradient(135deg,#172e3c,#152034); }
+    .contact-details a { overflow-wrap:anywhere; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr); gap:30px; }
+      .hero { padding:38px 0 24px; }
+      .hero h1 { font-size:clamp(2.8rem,7vw,4.2rem); }
+      .portrait-card { justify-self:end; }
+      .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .agent-study { gap:20px; }
+    }
+    @media (max-width: 680px) {
+      .hero-grid { grid-template-columns:minmax(0,1fr); gap:26px; }
+      .hero h1 { font-size:clamp(2.7rem,11vw,4rem); margin:17px 0 12px; }
+      .hero-position { font-size:1.15rem; }
+      .hero-copy { font-size:1rem; }
+      .portrait-card { justify-self:start; width:min(100%,330px); }
+      .portrait-frame { aspect-ratio: 5/4.7; }
+      .portrait-frame img { object-position:center top; }
+      .portrait-caption { flex-wrap:wrap; }
+      .stat { padding:15px 12px; }
+      .stat span { font-size:.76rem; }
+      .section { padding-top:56px; }
+      .section-head p { margin-top:10px; }
+      .project-card:not(.agent-study) { min-height:0; }
+      .study-figure { padding:18px; }
+      .job-time { white-space:normal; }
+      .cert-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .cert-mini { overflow-wrap:anywhere; }
+    }
+
   </style>
 </head>
 <body>
@@ -286,12 +378,12 @@
   <header class="nav-wrap">
     <nav class="container" aria-label="Primary navigation">
       <a class="brand" href="#top"><span class="brand-mark">M</span>Marwa Qabeel</a>
-      <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <button class="menu" id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">☰</button>
       <div class="nav-links" id="nav-links">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
         <a href="#education">Education</a>
         <a href="#certificates">Certificates</a>
         <a href="#contact">Contact</a>
@@ -304,11 +396,12 @@
       <div class="hero-orb" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">AI / ML Engineer · Applied Data Scientist</span>
-          <h1>Making messy data <span class="gradient">trustworthy.</span></h1>
-          <p class="hero-copy">I build and evaluate machine-learning systems with a focus on <strong>reliable experiments, clear metrics, and practical impact</strong> when the data is incomplete, noisy, or changing.</p>
+          <span class="hero-location"><span class="location-dot" aria-hidden="true"></span>Cairo, Egypt · Open to remote work</span>
+          <h1>Marwa Fawzy<br><span class="gradient">Qabeel</span></h1>
+          <p class="hero-position">AI / ML Engineer &amp; Applied Data Scientist</p>
+          <p class="hero-copy">I build and evaluate machine learning systems, with a focus on <strong>LLM agents, reliable experiments, and practical data science.</strong> My experience includes LILT, Udacity, Mozilla, and graduate research at Georgia Tech.</p>
           <div class="buttons">
-            <a class="btn primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+            <a class="btn primary" href="#projects">View projects <span aria-hidden="true">↗</span></a>
             <a class="btn" href="assets/Marwa_Qabeel_Resume.pdf">Download résumé <span aria-hidden="true">↓</span></a>
           </div>
           <div class="hero-links" aria-label="Social links">
@@ -319,11 +412,14 @@
         </div>
         <div class="card portrait-card">
           <div class="portrait-frame">
-            <img src="assets/avatar.jpg" alt="Portrait of Marwa Fawzy Qabeel" width="500" height="575">
-            <div class="portrait-caption">
-              <div><strong>Marwa Fawzy Qabeel</strong><span>Qena, Egypt · Remote</span></div>
-              <span class="availability"><i></i> Open to opportunities</span>
-            </div>
+            <picture>
+              <source srcset="assets/portrait-hd.webp" type="image/webp">
+              <img src="assets/avatar.jpg" alt="Portrait of Marwa Fawzy Qabeel" width="1145" height="1374" fetchpriority="high">
+            </picture>
+          </div>
+          <div class="portrait-caption">
+            <div><strong>Based in Cairo, Egypt</strong><span>Worldwide remote opportunities</span></div>
+            <span class="availability"><i aria-hidden="true"></i> Available</span>
           </div>
         </div>
       </div>
@@ -332,53 +428,16 @@
     <section class="container" aria-label="Highlights">
       <div class="stats">
         <div class="stat"><strong>7+ years</strong><span>ML evaluation & technical review</span></div>
-        <div class="stat"><strong>2026</strong><span>LLM benchmark development</span></div>
-        <div class="stat"><strong>4 areas</strong><span>ML · NLP · time series · evaluation</span></div>
-        <div class="stat"><strong>Georgia Tech</strong><span>M.S. Computer Science · 2026</span></div>
-      </div>
-    </section>
-
-    <section class="section container" id="about">
-      <div class="section-head">
-        <div><span class="eyebrow">A little context</span><h2>Technical work with a <span class="gradient">human measure.</span></h2></div>
-        <p>My work sits between building models and checking whether their results deserve to be trusted.</p>
-      </div>
-      <div class="about-grid">
-        <article class="card about-copy">
-          <p>I am an AI/ML Engineer and Applied Data Scientist with more than seven years of experience evaluating machine-learning workflows, improving model reliability, and supporting reproducible data-science work.</p>
-          <p>Recently, I have been developing LLM evaluation benchmarks with deterministic verifiers, hidden tests, Dockerized environments, and calibration workflows. Earlier work includes product analytics at Mozilla/Firefox, technical review and mentoring at Udacity, and research projects in NLP, computer vision, fairness, and time-series modeling.</p>
-          <div class="tag-list"><span class="tag cyan">Python + SQL</span><span class="tag violet">Model evaluation</span><span class="tag coral">Reproducibility</span><span class="tag">Technical communication</span></div>
-        </article>
-        <aside class="card focus-card">
-          <span class="eyebrow">What I bring</span>
-          <ul class="focus-list">
-            <li><span class="focus-icon">01</span><div><b>Reliable evaluation</b>Leakage checks, valid splits, baselines, metrics, and error analysis.</div></li>
-            <li><span class="focus-icon">02</span><div><b>Practical engineering</b>Clean data pipelines, tests, Dockerized tasks, and maintainable artifacts.</div></li>
-            <li><span class="focus-icon">03</span><div><b>Clear decisions</b>Technical findings translated into useful guidance for teams and learners.</div></li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section container" id="skills">
-      <div class="section-head">
-        <div><span class="eyebrow">Toolkit</span><h2>What I work with</h2></div>
-        <p>Tools are only useful when they support sound reasoning, repeatable experiments, and understandable results.</p>
-      </div>
-      <div class="skills-grid">
-        <article class="card skill-card"><h3>Machine learning</h3><p>From classification and forecasting to anomaly detection and diagnostics.</p><div class="tag-list"><span class="tag cyan">scikit-learn</span><span class="tag cyan">PyTorch</span><span class="tag cyan">TensorFlow</span><span class="tag">RNNs / CNNs</span><span class="tag">YOLO / SSD</span><span class="tag">Feature engineering</span><span class="tag">Cross-validation</span><span class="tag">A/B testing</span></div></article>
-        <article class="card skill-card"><h3>NLP & LLM evaluation</h3><p>Text processing and evaluation tasks that make model behavior measurable.</p><div class="tag-list"><span class="tag violet">Transformers</span><span class="tag violet">BERT</span><span class="tag violet">Text classification</span><span class="tag">LLM evaluation</span><span class="tag">JSON validation</span><span class="tag">Arabic normalization</span></div></article>
-        <article class="card skill-card"><h3>Data & analytics</h3><p>Turning raw information into analysis that supports a clear decision.</p><div class="tag-list"><span class="tag coral">Python</span><span class="tag coral">NumPy / pandas</span><span class="tag">SciPy</span><span class="tag">SQL</span><span class="tag">MySQL / PostgreSQL</span><span class="tag">BigQuery</span><span class="tag">Tableau / Power BI</span><span class="tag">Advanced Excel</span></div></article>
-        <article class="card skill-card"><h3>Quality & evaluation</h3><p>Finding defects before they become misleading conclusions or unstable systems.</p><div class="tag-list"><span class="tag cyan">Data validation</span><span class="tag">Leakage prevention</span><span class="tag">Metric selection</span><span class="tag">Robustness checks</span><span class="tag">Hidden tests</span><span class="tag">Acceptance testing</span></div></article>
-        <article class="card skill-card"><h3>Engineering tools</h3><p>Production-minded workflows for experiments, review, and collaboration.</p><div class="tag-list"><span class="tag violet">Git / GitHub</span><span class="tag violet">Docker</span><span class="tag">Jupyter</span><span class="tag">VS Code / PyCharm</span><span class="tag">Flask APIs</span><span class="tag">JavaScript / R</span><span class="tag">MongoDB</span><span class="tag">ETL support</span></div></article>
-        <article class="card skill-card"><h3>Cloud & deployment</h3><p>Cloud-aware workflows for analysis, dashboards, APIs, and reproducible delivery.</p><div class="tag-list"><span class="tag coral">AWS</span><span class="tag coral">Azure</span><span class="tag">Google Cloud</span><span class="tag">BigQuery</span><span class="tag">Flask</span><span class="tag">Docker</span><span class="tag">MLOps</span><span class="tag">GitHub</span></div></article>
+        <div class="stat"><strong>LILT</strong><span>LLM benchmark engineering</span></div>
+        <div class="stat"><strong>40</strong><span>AI agent research experiments</span></div>
+        <div class="stat"><strong>Georgia Tech</strong><span>M.S. Computer Science · Expected 2026</span></div>
       </div>
     </section>
 
     <section class="section container" id="projects">
       <div class="section-head">
-        <div><span class="eyebrow">Selected work</span><h2>Projects built around <span class="gradient">real questions.</span></h2></div>
-        <p>Explore projects where the central challenge was not only prediction, but also reliability, visibility, fairness, or interpretation.</p>
+        <div><h2>Selected projects</h2></div>
+        <p>Research and applied machine learning, from AI agent evaluation to predictive modeling and analytics.</p>
       </div>
       <div class="filters" role="group" aria-label="Filter projects">
         <button class="filter selected" data-filter="all" type="button">All work</button>
@@ -410,17 +469,17 @@
             <p class="study-credit">Georgia Tech research project by Marwa Qabeel, Vincent Tufo, and Wael Alqaini · December 2026</p>
           </details>
         </article>
-        <article class="card project-card" data-category="reliability" data-color="cyan"><div class="project-top"><span class="eyebrow">01 · Reliability</span><span class="project-number">2025–26</span></div><h3>Leakage-Safe Oilfield Event Classification</h3><p>A reliable evaluation pipeline for the 3W Digital Oilfield Dataset, designed to test generalization to unseen wells.</p><ul><li>Grouped splits and repeated group holdouts by well.</li><li>Robust features for missing and noisy signals.</li><li>Diagnostics focused on trustworthy performance estimates.</li></ul><div class="project-footer"><span class="tag cyan">Time series</span><span class="tag">Distribution shift</span><a class="btn small" href="https://github.com/MarwaQabeel/3w-digital-oilfield-ml" target="_blank" rel="noopener">Repository ↗</a></div></article>
-        <article class="card project-card" data-category="nlp" data-color="violet"><div class="project-top"><span class="eyebrow">02 · NLP + trends</span><span class="project-number">2023</span></div><h3>Geo-Temporal Depression Signal Modeling</h3><p>A BERT and time-series framework for exploring regional visibility signals from Twitter data with incomplete location coverage.</p><ul><li>Filtered to reliable region metadata.</li><li>Combined heat maps with time-trend views.</li><li>Designed communication for non-technical stakeholders.</li></ul><div class="project-footer"><span class="tag violet">BERT</span><span class="tag">Time series</span><a class="btn small" href="https://github.com/MarwaQabeel/Time-series-analysis-of-geographic-depression-scores-on-Twitter-using-BERT" target="_blank" rel="noopener">Repository ↗</a><a class="btn small" href="https://github.com/MarwaQabeel/Time-series-analysis-of-geographic-depression-scores-on-Twitter-using-BERT/blob/master/DOC/team013report.pdf" target="_blank" rel="noopener">Report ↗</a></div></article>
-        <article class="card project-card" data-category="impact" data-color="coral"><div class="project-top"><span class="eyebrow">03 · Responsible ML</span><span class="project-number">2024–25</span></div><h3>Fairness-Aware Educational Data Mining</h3><p>Adversarial modeling and interpretability work focused on more equitable predictive analytics for underrepresented students.</p><ul><li>Reported about 15% improvement in equity without measured accuracy loss.</li><li>Used fairness-aware measures and SHAP/LIME-style interpretability.</li><li>Tested robustness when sensitive attributes change.</li></ul><div class="project-footer"><span class="tag coral">Fairness</span><span class="tag">Adversarial ML</span><a class="btn small" href="https://github.com/MarwaQabeel/Optimizing-EDM-and-LA-to-Enhance-Equity-for-Underrepresented-Students" target="_blank" rel="noopener">Repository ↗</a><a class="btn small" href="https://github.com/MarwaQabeel/Optimizing-EDM-and-LA-to-Enhance-Equity-for-Underrepresented-Students/blob/master/Final_Paper___mqabeel3.pdf" target="_blank" rel="noopener">Paper ↗</a></div></article>
-        <article class="card project-card" data-category="nlp" data-color="violet"><div class="project-top"><span class="eyebrow">04 · NLP</span><span class="project-number">2023</span></div><h3>Fake News Detection with Deep Neural Networks</h3><p>Deep-learning experiments comparing recurrent models and transformer-based approaches for news classification.</p><ul><li>Reported 99.5% accuracy in the project evaluation.</li><li>Compared RNN/LSTM, BERT, and GPT-2 approaches.</li><li>Documented the work in a technical paper and repository.</li></ul><div class="project-footer"><span class="tag violet">BERT</span><span class="tag">GPT-2</span><a class="btn small" href="https://github.com/MarwaQabeel/Detecting-Fake-News-using-Deep-Neural-Networks" target="_blank" rel="noopener">Repository ↗</a><a class="btn small" href="https://github.com/MarwaQabeel/Detecting-Fake-News-using-Deep-Neural-Networks/blob/master/Detecting_Fake_News_using_Deep_Neural_Networks___Paper.pdf" target="_blank" rel="noopener">Paper ↗</a></div></article>
-        <article class="card project-card" data-category="vision" data-color="cyan"><div class="project-top"><span class="eyebrow">05 · Computer vision</span><span class="project-number">2019</span></div><h3>Disease Detection from Chest X-rays</h3><p>A CNN-based detection and localization project using the ChestX-ray8 dataset to support clinical image review.</p><ul><li>Built image classification experiments.</li><li>Added localization to make outputs more useful to reviewers.</li><li>Focused on an interpretable visual workflow.</li></ul><div class="project-footer"><span class="tag cyan">CNN</span><span class="tag">Localization</span><a class="btn small" href="https://github.com/SGNovice/Disease-detection-using-chest-xrays/" target="_blank" rel="noopener">Repository ↗</a></div></article>
-        <article class="card project-card" data-category="impact" data-color="coral"><div class="project-top"><span class="eyebrow">06 · Analytics</span><span class="project-number">2025</span></div><h3>Amazon Q KPI Dashboard</h3><p>An executive-facing QuickSight dashboard exploring how natural-language questions can make business metrics easier to access.</p><ul><li>Configured topics and Q Bar queries.</li><li>Built a focused KPI view for decision-makers.</li><li>Refined responses for concise, useful insights.</li></ul><div class="project-footer"><span class="tag coral">AWS</span><span class="tag">QuickSight</span><span class="tag">Amazon Q</span></div></article>
+        <article class="card project-card" data-category="reliability" data-color="cyan"><div class="project-top"><span class="eyebrow">Reliability</span><span class="project-number">2025–26</span></div><h3>Leakage-Safe Oilfield Event Classification</h3><p>A reliable evaluation pipeline for the 3W Digital Oilfield Dataset, designed to test generalization to unseen wells.</p><ul><li>Grouped splits and repeated group holdouts by well.</li><li>Robust features for missing and noisy signals.</li><li>Diagnostics focused on trustworthy performance estimates.</li></ul><div class="project-footer"><span class="tag cyan">Time series</span><span class="tag">Distribution shift</span><a class="btn small" href="https://github.com/MarwaQabeel/3w-digital-oilfield-ml" target="_blank" rel="noopener">Repository ↗</a></div></article>
+        <article class="card project-card" data-category="nlp" data-color="violet"><div class="project-top"><span class="eyebrow">NLP + trends</span><span class="project-number">2023</span></div><h3>Geo-Temporal Depression Signal Modeling</h3><p>A BERT and time-series framework for exploring regional visibility signals from Twitter data with incomplete location coverage.</p><ul><li>Filtered to reliable region metadata.</li><li>Combined heat maps with time-trend views.</li><li>Designed communication for non-technical stakeholders.</li></ul><div class="project-footer"><span class="tag violet">BERT</span><span class="tag">Time series</span><a class="btn small" href="https://github.com/MarwaQabeel/Time-series-analysis-of-geographic-depression-scores-on-Twitter-using-BERT" target="_blank" rel="noopener">Repository ↗</a><a class="btn small" href="https://github.com/MarwaQabeel/Time-series-analysis-of-geographic-depression-scores-on-Twitter-using-BERT/blob/master/DOC/team013report.pdf" target="_blank" rel="noopener">Report ↗</a></div></article>
+        <article class="card project-card" data-category="impact" data-color="coral"><div class="project-top"><span class="eyebrow">Responsible ML</span><span class="project-number">2024–25</span></div><h3>Fairness-Aware Educational Data Mining</h3><p>Adversarial modeling and interpretability work focused on more equitable predictive analytics for underrepresented students.</p><ul><li>Reported about 15% improvement in equity without measured accuracy loss.</li><li>Used fairness-aware measures and SHAP/LIME-style interpretability.</li><li>Tested robustness when sensitive attributes change.</li></ul><div class="project-footer"><span class="tag coral">Fairness</span><span class="tag">Adversarial ML</span><a class="btn small" href="https://github.com/MarwaQabeel/Optimizing-EDM-and-LA-to-Enhance-Equity-for-Underrepresented-Students" target="_blank" rel="noopener">Repository ↗</a><a class="btn small" href="https://github.com/MarwaQabeel/Optimizing-EDM-and-LA-to-Enhance-Equity-for-Underrepresented-Students/blob/master/Final_Paper___mqabeel3.pdf" target="_blank" rel="noopener">Paper ↗</a></div></article>
+        <article class="card project-card" data-category="nlp" data-color="violet"><div class="project-top"><span class="eyebrow">NLP</span><span class="project-number">2023</span></div><h3>Fake News Detection with Deep Neural Networks</h3><p>Deep-learning experiments comparing recurrent models and transformer-based approaches for news classification.</p><ul><li>Reported 99.5% accuracy in the project evaluation.</li><li>Compared RNN/LSTM, BERT, and GPT-2 approaches.</li><li>Documented the work in a technical paper and repository.</li></ul><div class="project-footer"><span class="tag violet">BERT</span><span class="tag">GPT-2</span><a class="btn small" href="https://github.com/MarwaQabeel/Detecting-Fake-News-using-Deep-Neural-Networks" target="_blank" rel="noopener">Repository ↗</a><a class="btn small" href="https://github.com/MarwaQabeel/Detecting-Fake-News-using-Deep-Neural-Networks/blob/master/Detecting_Fake_News_using_Deep_Neural_Networks___Paper.pdf" target="_blank" rel="noopener">Paper ↗</a></div></article>
+        <article class="card project-card" data-category="vision" data-color="cyan"><div class="project-top"><span class="eyebrow">Computer vision</span><span class="project-number">2019</span></div><h3>Disease Detection from Chest X-rays</h3><p>A CNN-based detection and localization project using the ChestX-ray8 dataset to support clinical image review.</p><ul><li>Built image classification experiments.</li><li>Added localization to make outputs more useful to reviewers.</li><li>Focused on an interpretable visual workflow.</li></ul><div class="project-footer"><span class="tag cyan">CNN</span><span class="tag">Localization</span><a class="btn small" href="https://github.com/SGNovice/Disease-detection-using-chest-xrays/" target="_blank" rel="noopener">Repository ↗</a></div></article>
+        <article class="card project-card" data-category="impact" data-color="coral"><div class="project-top"><span class="eyebrow">Analytics</span><span class="project-number">2025</span></div><h3>Amazon Q KPI Dashboard</h3><p>An executive-facing QuickSight dashboard exploring how natural-language questions can make business metrics easier to access.</p><ul><li>Configured topics and Q Bar queries.</li><li>Built a focused KPI view for decision-makers.</li><li>Refined responses for concise, useful insights.</li></ul><div class="project-footer"><span class="tag coral">AWS</span><span class="tag">QuickSight</span><span class="tag">Amazon Q</span></div></article>
       </div>
     </section>
 
     <section class="section container" id="experience">
-      <div class="section-head"><div><span class="eyebrow">Experience</span><h2>From benchmarks to <span class="gradient">better decisions.</span></h2></div><p>Roles that combine engineering, evaluation, mentoring, and product-oriented analysis.</p></div>
+      <div class="section-head"><div><h2>Professional experience</h2></div><p>Roles that combine engineering, evaluation, mentoring, and product-oriented analysis.</p></div>
       <div class="timeline">
         <article class="job"><span class="job-dot" aria-hidden="true"></span><div class="card job-body"><div class="job-head"><div><h3>LLM Evaluation & Benchmark Developer</h3><div class="job-org">LILT / Terminal-Bench · Independent Contractor</div></div><div class="job-time">Remote · 2026</div></div><ul><li>Built multilingual LLM-agent benchmark tasks with Dockerized environments, deterministic Python verifiers, hidden tests, oracle solutions, and calibration workflows.</li><li>Designed structured tasks for JSON validation, Arabic text normalization, structured extraction, evidence preservation, failure routing, and instruction following.</li><li>Analyzed verifier failures, exception patterns, task difficulty, and reviewer feedback to improve benchmark quality.</li></ul></div></article>
         <article class="job"><span class="job-dot" aria-hidden="true"></span><div class="card job-body"><div class="job-head"><div><h3>Machine Learning Engineer · Evaluation & QA</h3><div class="job-org">Udacity · Contract</div></div><div class="job-time">Remote · Jan 2019 – Present</div></div><ul><li>Verified end-to-end ML pipelines by reproducing results and validating preprocessing, training logic, evaluation methodology, and conclusions against requirements.</li><li>Reviewed Data Analyst and Business Analytics projects with an average turnaround under 24 hours and 4.8/5 learner CSAT across 100+ sessions and webinars.</li><li>Audited metric alignment, data splits, leakage risks, baseline comparisons, robustness checks, and error analysis; created reusable feedback templates that reduced review time by about 30%.</li></ul></div></article>
@@ -429,8 +488,47 @@
       </div>
     </section>
 
+    <section class="section container" id="about">
+      <div class="section-head">
+        <div><h2>About me</h2></div>
+        <p>My work sits between building models and checking whether their results deserve to be trusted.</p>
+      </div>
+      <div class="about-grid">
+        <article class="card about-copy">
+          <p>I am an AI/ML Engineer and Applied Data Scientist with more than seven years of experience evaluating machine-learning workflows, improving model reliability, and supporting reproducible data-science work.</p>
+          <p>Recently, I have been developing LLM evaluation benchmarks with deterministic verifiers, hidden tests, Dockerized environments, and calibration workflows. Earlier work includes product analytics at Mozilla/Firefox, technical review and mentoring at Udacity, and research projects in NLP, computer vision, fairness, and time-series modeling.</p>
+          <div class="tag-list"><span class="tag cyan">Python + SQL</span><span class="tag violet">Model evaluation</span><span class="tag coral">Reproducibility</span><span class="tag">Technical communication</span></div>
+        </article>
+        <aside class="card focus-card">
+          <span class="eyebrow">What I bring</span>
+          <ul class="focus-list">
+            <li><span class="focus-icon">01</span><div><b>Reliable evaluation</b>Leakage checks, valid splits, baselines, metrics, and error analysis.</div></li>
+            <li><span class="focus-icon">02</span><div><b>Practical engineering</b>Clean data pipelines, tests, Dockerized tasks, and maintainable artifacts.</div></li>
+            <li><span class="focus-icon">03</span><div><b>Clear decisions</b>Technical findings translated into useful guidance for teams and learners.</div></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section container" id="skills">
+      <div class="section-head">
+        <div><h2>Technical skills</h2></div>
+        <p>Tools and methods I use for building, testing, and evaluating ML systems.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="card skill-card"><h3>Machine learning</h3><p>From classification and forecasting to anomaly detection and diagnostics.</p><div class="tag-list"><span class="tag cyan">scikit-learn</span><span class="tag cyan">PyTorch</span><span class="tag cyan">TensorFlow</span><span class="tag">RNNs / CNNs</span><span class="tag">YOLO / SSD</span><span class="tag">Feature engineering</span><span class="tag">Cross-validation</span><span class="tag">A/B testing</span></div></article>
+        <article class="card skill-card"><h3>NLP & LLM evaluation</h3><p>Text processing and evaluation tasks that make model behavior measurable.</p><div class="tag-list"><span class="tag violet">Transformers</span><span class="tag violet">BERT</span><span class="tag violet">Text classification</span><span class="tag">LLM evaluation</span><span class="tag">JSON validation</span><span class="tag">Arabic normalization</span></div></article>
+        <article class="card skill-card"><h3>Data & analytics</h3><p>Turning raw information into analysis that supports a clear decision.</p><div class="tag-list"><span class="tag coral">Python</span><span class="tag coral">NumPy / pandas</span><span class="tag">SciPy</span><span class="tag">SQL</span><span class="tag">MySQL / PostgreSQL</span><span class="tag">BigQuery</span><span class="tag">Tableau / Power BI</span><span class="tag">Advanced Excel</span></div></article>
+        <article class="card skill-card"><h3>Quality & evaluation</h3><p>Finding defects before they become misleading conclusions or unstable systems.</p><div class="tag-list"><span class="tag cyan">Data validation</span><span class="tag">Leakage prevention</span><span class="tag">Metric selection</span><span class="tag">Robustness checks</span><span class="tag">Hidden tests</span><span class="tag">Acceptance testing</span></div></article>
+        <article class="card skill-card"><h3>Engineering tools</h3><p>Production-minded workflows for experiments, review, and collaboration.</p><div class="tag-list"><span class="tag violet">Git / GitHub</span><span class="tag violet">Docker</span><span class="tag">Jupyter</span><span class="tag">VS Code / PyCharm</span><span class="tag">Flask APIs</span><span class="tag">JavaScript / R</span><span class="tag">MongoDB</span><span class="tag">ETL support</span></div></article>
+        <article class="card skill-card"><h3>Cloud & deployment</h3><p>Cloud-aware workflows for analysis, dashboards, APIs, and reproducible delivery.</p><div class="tag-list"><span class="tag coral">AWS</span><span class="tag coral">Azure</span><span class="tag">Google Cloud</span><span class="tag">BigQuery</span><span class="tag">Flask</span><span class="tag">Docker</span><span class="tag">MLOps</span><span class="tag">GitHub</span></div></article>
+      </div>
+    </section>
+
+
+
     <section class="section container" id="education">
-      <div class="section-head"><div><span class="eyebrow">Education</span><h2>Learning with <span class="gradient">purpose.</span></h2></div><p>A computer-science graduate path grounded in machine learning, statistical methods, algorithms, and applied modeling.</p></div>
+      <div class="section-head"><div><h2>Education</h2></div><p>A computer-science graduate path grounded in machine learning, statistical methods, algorithms, and applied modeling.</p></div>
       <div class="two-col">
         <article class="card education-card"><span class="tag cyan">Expected Dec 2026</span><h3>Master of Science in Computer Science</h3><div class="school">Georgia Institute of Technology · Machine Learning</div><p class="muted">Jan 2021 – Expected Dec 2026 · Atlanta, GA, USA</p><div class="tag-list"><span class="tag">Machine learning</span><span class="tag">Statistical methods</span><span class="tag">Algorithms</span><span class="tag">Applied modeling</span></div></article>
         <article class="card education-card"><span class="tag violet">2010</span><h3>Bachelor of Science in Biology</h3><div class="school">South Valley University</div><p class="muted">Sep 2005 – Jul 2010 · Qena, Egypt</p><p class="muted">A scientific foundation that complements my later work in data, modeling, and health-related computer vision.</p></article>
@@ -438,7 +536,7 @@
     </section>
 
     <section class="section container" id="certificates">
-      <div class="section-head"><div><span class="eyebrow">Credentials</span><h2>Evidence of continuous <span class="gradient">learning.</span></h2></div><p>Selected certificates, nanodegrees, and current professional development.</p></div>
+      <div class="section-head"><div><h2>Certifications &amp; learning</h2></div><p>Selected certificates, nanodegrees, and current professional development.</p></div>
       <div class="two-col">
         <article class="card cert-card"><span class="tag coral">In progress · planned Aug 2026</span><h3>Microsoft Azure Data Scientist Associate</h3><div class="school">DP-100</div><p class="muted">Professional certification preparation in Azure data science workflows.</p><div class="tag-list"><span class="tag">Azure ML</span><span class="tag">Model deployment</span><span class="tag">Data science workflows</span></div></article>
         <article class="card cert-card"><span class="tag cyan">UC San Diego · Coursera</span><h3>Data Structures & Algorithms</h3><p class="muted">Specialization certificate with verified course results.</p><details class="details"><summary>View coursework and grades</summary><ul class="course-list"><li><span>Algorithmic Toolbox</span><span class="grade">97.4%</span></li><li><span>Data Structures</span><span class="grade">82.4%</span></li><li><span>Algorithms on Graphs</span><span class="grade">100%</span></li><li><span>Algorithms on Strings</span><span class="grade">85.1%</span></li><li><span>Advanced Algorithms & Complexity</span><span class="grade">92.4%</span></li><li><span>Genome Assembly Challenge</span><span class="grade">84.6%</span></li></ul><p><a class="btn small" href="https://coursera.org/share/3d915db4303a0b4b5b54d313df7f2eb4" target="_blank" rel="noopener">Verify specialization ↗</a></p></details></article>
@@ -461,11 +559,11 @@
     </section>
 
     <section class="section container" id="contact">
-      <div class="card contact-card"><div><span class="eyebrow">Let’s connect</span><h2>Have a difficult data problem?</h2><p>Tell me what you are building, evaluating, or trying to understand. I am interested in work involving machine learning, data quality, evaluation, benchmarks, and clear technical communication.</p><div class="buttons"><a class="btn primary" href="mailto:mqabeel3@gatech.edu">Email Marwa ↗</a><a class="btn" href="assets/Marwa_Qabeel_Resume.pdf">View résumé ↓</a></div></div><div class="contact-details"><a href="mailto:mqabeel3@gatech.edu">mqabeel3@gatech.edu</a><a href="tel:+201006535689">+20 100 653 5689</a><a href="https://www.linkedin.com/in/marwaqabeel" target="_blank" rel="noopener">linkedin.com/in/marwaqabeel ↗</a><a href="https://github.com/MarwaQabeel" target="_blank" rel="noopener">github.com/MarwaQabeel ↗</a><a href="https://marwaqabeel.github.io" target="_blank" rel="noopener">marwaqabeel.github.io ↗</a></div></div>
+      <div class="card contact-card"><div><h2>Let’s connect</h2><p>Tell me what you are building, evaluating, or trying to understand. I am interested in work involving machine learning, data quality, evaluation, benchmarks, and clear technical communication.</p><div class="buttons"><a class="btn primary" href="mailto:mqabeel3@gatech.edu">Email Marwa ↗</a><a class="btn" href="assets/Marwa_Qabeel_Resume.pdf">View résumé ↓</a></div></div><div class="contact-details"><a href="mailto:mqabeel3@gatech.edu">mqabeel3@gatech.edu</a><a href="tel:+201006535689">+20 100 653 5689</a><a href="https://www.linkedin.com/in/marwaqabeel" target="_blank" rel="noopener">linkedin.com/in/marwaqabeel ↗</a><a href="https://github.com/MarwaQabeel" target="_blank" rel="noopener">github.com/MarwaQabeel ↗</a><a href="https://marwaqabeel.github.io" target="_blank" rel="noopener">marwaqabeel.github.io ↗</a></div></div>
     </section>
   </main>
 
-  <footer><div class="container"><span>© <span id="year"></span> Marwa Fawzy Qabeel</span><span>Built with curiosity, care, and a few well-tested models.</span></div></footer>
+  <footer><div class="container"><span>© <span id="year"></span> Marwa Fawzy Qabeel</span><span>Cairo, Egypt · Remote</span></div></footer>
 
   <script>
     const menu = document.getElementById('menu');
