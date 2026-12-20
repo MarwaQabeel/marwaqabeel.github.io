@@ -102,7 +102,7 @@
     .icon { width: 19px; height: 19px; fill: currentColor; flex: 0 0 auto; }
 
     /* Hero */
-    .hero { min-height: calc(100vh - 72px); display: grid; align-items: center; padding: 82px 0 76px; position: relative; }
+    .hero { overflow-x: clip; min-height: calc(100vh - 72px); display: grid; align-items: center; padding: 82px 0 76px; position: relative; }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); align-items: center; gap: 72px; }
     .hero h1 { max-width: 800px; margin: 19px 0 22px; font-size: clamp(3.25rem, 8vw, 6.6rem); line-height: .98; letter-spacing: -.075em; }
     .hero-copy { max-width: 680px; margin-bottom: 28px; color: var(--muted); font-size: clamp(1.05rem, 1.7vw, 1.24rem); }
@@ -204,6 +204,46 @@
     footer { padding: 55px 0 35px; color: var(--soft); font-size: .82rem; }
     footer .container { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
 
+
+    /* Georgia Tech research feature */
+    .agent-study {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+      gap: 24px clamp(24px, 4vw, 60px);
+      align-items: center;
+      min-height: 0;
+      padding: clamp(22px, 3vw, 38px);
+      background: radial-gradient(ellipse at 100% 10%, rgba(88,68,164,.22), transparent 58%), linear-gradient(135deg,#18243f,#10172c);
+      scroll-margin-top: 90px;
+    }
+    .agent-study .eyebrow { letter-spacing: .13em; }
+    .agent-study h3 { font-size: clamp(1.5rem, 2.6vw, 2.12rem); letter-spacing: -.036em; line-height: 1.15; text-wrap: balance; }
+    .agent-study p { margin: 0 0 12px; font-size: .96rem; color: #c4cee6; }
+    .agent-study .tag-list { margin-top: 20px; }
+    .study-figure { margin: 0; padding-left: clamp(22px, 3.2vw, 42px); border-left: 1px solid var(--line); }
+    .study-figure strong { font: 700 clamp(2.35rem, 4vw, 3.25rem)/1.08 var(--display); letter-spacing: -.045em; color: var(--cyan); }
+    .study-figure figcaption { font-size: .97rem; color: var(--ink); line-height: 1.5; margin: 10px 0 18px; max-width: 39ch; }
+    .study-bar { display: flex; gap: 3px; height: 16px; }
+    .study-bar span { border-radius: 4px; }
+    .study-bar span:first-child { flex: 5; background: var(--cyan); }
+    .study-bar span:last-child { flex: 30; background: #9078da; }
+    .study-labels { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; color: #cbbaff; font-size: .84rem; }
+    .study-labels span:first-child { color: var(--cyan); }
+    .study-more { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 16px; }
+    .study-more summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; font-weight: 600; font-size: .92rem; list-style: none; color: var(--cyan); }
+    .study-more summary::-webkit-details-marker { display: none; }
+    .study-more summary::after { content: '+'; font: 500 1.45rem/1 var(--display); }
+    .study-more[open] summary::after { content: '−'; }
+    .study-more p { max-width: 85ch; margin: 14px 0 0; }
+    .study-more b { color: var(--ink); }
+    .study-more .study-credit { font-size: .84rem; color: var(--muted); }
+    @media (max-width: 810px) {
+      .agent-study { grid-template-columns: minmax(0,1fr); }
+      .study-figure { padding: 20px 0 0; border-left: none; border-top: 1px solid var(--line); }
+      .study-figure figcaption { max-width: none; }
+    }
+
     /* Responsive */
     @media (max-width: 900px) {
       .hero-grid, .about-grid, .contact-card { grid-template-columns: 1fr; }
@@ -213,11 +253,6 @@
     }
     @media (max-width: 680px) {
       .container { width: min(100% - 28px, 1160px); }
-      nav { min-height: 63px; }
-      .menu { display: block; }
-      .nav-links { display: none; position: absolute; top: 62px; right: 14px; left: 14px; flex-direction: column; align-items: stretch; padding: 8px; border: 1px solid var(--line); border-radius: 15px; background: rgba(14, 20, 39, .97); box-shadow: var(--shadow); }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 11px 13px; }
       .hero { min-height: auto; padding: 68px 0 55px; }
       .hero h1 { font-size: clamp(3.1rem, 15vw, 5rem); }
       .stats, .skills-grid, .projects-grid, .two-col { grid-template-columns: 1fr; }
@@ -232,6 +267,13 @@
       .cert-grid { grid-template-columns: 1fr 1fr; }
       .contact-card { padding: 25px 20px; }
       footer .container { display: block; }
+    }
+    @media (max-width: 850px) {
+      nav { min-height: 63px; }
+      .menu { display: block; }
+      .nav-links { display: none; position: absolute; top: 62px; right: 14px; left: 14px; flex-direction: column; align-items: stretch; padding: 8px; border: 1px solid var(--line); border-radius: 15px; background: rgba(14, 20, 39, .97); box-shadow: var(--shadow); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 13px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -340,12 +382,34 @@
       </div>
       <div class="filters" role="group" aria-label="Filter projects">
         <button class="filter selected" data-filter="all" type="button">All work</button>
+        <button class="filter" data-filter="agents" type="button">AI agents</button>
         <button class="filter" data-filter="reliability" type="button">Reliability</button>
         <button class="filter" data-filter="nlp" type="button">NLP</button>
         <button class="filter" data-filter="impact" type="button">Impact & fairness</button>
         <button class="filter" data-filter="vision" type="button">Computer vision</button>
       </div>
       <div class="projects-grid">
+        <article class="card project-card agent-study" id="ai-agent-evaluation" data-category="agents reliability" data-color="cyan" aria-labelledby="agent-study-title">
+          <div>
+            <span class="eyebrow">AI agent evaluation · Fall 2026</span>
+            <h3 id="agent-study-title">Can an AI agent recognize a security flaw?</h3>
+            <p>At Georgia Tech, my team studied why an AI agent missed known flaws in a test API. We compared what the agent saw during each run with what it reported at the end.</p>
+            <p>I built the Python evaluation pipeline and ran 40 experiments on Georgia Tech’s computing cluster. A teammate and I each reviewed all 33 findings independently.</p>
+            <div class="tag-list"><span class="tag cyan">Python</span><span class="tag violet">Llama 3.1 8B</span><span class="tag">Ollama</span><span class="tag">Software security</span></div>
+          </div>
+          <figure class="study-figure">
+            <strong>5 of 35</strong>
+            <figcaption>The agent saw evidence of the same flaw in 35 runs. It correctly reported the flaw in only 5.</figcaption>
+            <div class="study-bar" aria-hidden="true"><span></span><span></span></div>
+            <div class="study-labels"><span>5 reported</span><span>30 missed</span></div>
+          </figure>
+          <details class="study-more">
+            <summary>How we tested the agent and what we learned</summary>
+            <p><b>The study.</b> We tested one model on VAmPI, an API built for security training. We varied the agent’s access to source code and the written rules it received. We agreed that the evidence supported 11 of the 33 findings.</p>
+            <p><b>What the logs revealed.</b> The API sometimes revealed whether a user account existed. By comparing the logs with the final reports, I could distinguish runs where the agent never saw the relevant evidence from runs where it saw the evidence but missed its meaning. These results apply to this model and test API.</p>
+            <p class="study-credit">Georgia Tech research project by Marwa Qabeel, Vincent Tufo, and Wael Alqaini · December 2026</p>
+          </details>
+        </article>
         <article class="card project-card" data-category="reliability" data-color="cyan"><div class="project-top"><span class="eyebrow">01 · Reliability</span><span class="project-number">2025–26</span></div><h3>Leakage-Safe Oilfield Event Classification</h3><p>A reliable evaluation pipeline for the 3W Digital Oilfield Dataset, designed to test generalization to unseen wells.</p><ul><li>Grouped splits and repeated group holdouts by well.</li><li>Robust features for missing and noisy signals.</li><li>Diagnostics focused on trustworthy performance estimates.</li></ul><div class="project-footer"><span class="tag cyan">Time series</span><span class="tag">Distribution shift</span><a class="btn small" href="https://github.com/MarwaQabeel/3w-digital-oilfield-ml" target="_blank" rel="noopener">Repository ↗</a></div></article>
         <article class="card project-card" data-category="nlp" data-color="violet"><div class="project-top"><span class="eyebrow">02 · NLP + trends</span><span class="project-number">2023</span></div><h3>Geo-Temporal Depression Signal Modeling</h3><p>A BERT and time-series framework for exploring regional visibility signals from Twitter data with incomplete location coverage.</p><ul><li>Filtered to reliable region metadata.</li><li>Combined heat maps with time-trend views.</li><li>Designed communication for non-technical stakeholders.</li></ul><div class="project-footer"><span class="tag violet">BERT</span><span class="tag">Time series</span><a class="btn small" href="https://github.com/MarwaQabeel/Time-series-analysis-of-geographic-depression-scores-on-Twitter-using-BERT" target="_blank" rel="noopener">Repository ↗</a><a class="btn small" href="https://github.com/MarwaQabeel/Time-series-analysis-of-geographic-depression-scores-on-Twitter-using-BERT/blob/master/DOC/team013report.pdf" target="_blank" rel="noopener">Report ↗</a></div></article>
         <article class="card project-card" data-category="impact" data-color="coral"><div class="project-top"><span class="eyebrow">03 · Responsible ML</span><span class="project-number">2024–25</span></div><h3>Fairness-Aware Educational Data Mining</h3><p>Adversarial modeling and interpretability work focused on more equitable predictive analytics for underrepresented students.</p><ul><li>Reported about 15% improvement in equity without measured accuracy loss.</li><li>Used fairness-aware measures and SHAP/LIME-style interpretability.</li><li>Tested robustness when sensitive attributes change.</li></ul><div class="project-footer"><span class="tag coral">Fairness</span><span class="tag">Adversarial ML</span><a class="btn small" href="https://github.com/MarwaQabeel/Optimizing-EDM-and-LA-to-Enhance-Equity-for-Underrepresented-Students" target="_blank" rel="noopener">Repository ↗</a><a class="btn small" href="https://github.com/MarwaQabeel/Optimizing-EDM-and-LA-to-Enhance-Equity-for-Underrepresented-Students/blob/master/Final_Paper___mqabeel3.pdf" target="_blank" rel="noopener">Paper ↗</a></div></article>
@@ -425,12 +489,17 @@
 
     const filters = document.querySelectorAll('.filter');
     const cards = document.querySelectorAll('.project-card');
+    filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter.classList.contains('selected'))));
     filters.forEach(filter => filter.addEventListener('click', () => {
       filters.forEach(item => item.classList.remove('selected'));
       filter.classList.add('selected');
+      filters.forEach(item => item.setAttribute('aria-pressed', String(item === filter)));
       const selected = filter.dataset.filter;
-      cards.forEach(card => card.classList.toggle('hidden', selected !== 'all' && card.dataset.category !== selected));
+      cards.forEach(card => card.classList.toggle('hidden', selected !== 'all' && !card.dataset.category.split(' ').includes(selected)));
     }));
+
+    document.querySelector('.study-more').addEventListener('toggle', updateProgress);
+    filters.forEach(filter => filter.addEventListener('click', updateProgress));
 
     const sections = [...document.querySelectorAll('main section[id]')];
     const navLinks = [...document.querySelectorAll('.nav-links a')];
