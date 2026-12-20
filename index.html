@@ -285,8 +285,8 @@
       --bg: #0b1220;
       --bg-2: #111a2c;
       --panel-solid: #152034;
-      --muted: #bcc9dc;
-      --soft: #98a8c1;
+      --muted: #ccd6e5;
+      --soft: #b1bfd2;
       --line: rgba(201, 220, 245, .16);
       --cyan: #78e2e5;
       --shadow: 0 18px 42px rgba(0,0,0,.15);
@@ -369,6 +369,61 @@
       .job-time { white-space:normal; }
       .cert-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .cert-mini { overflow-wrap:anywhere; }
+    }
+
+
+    /* Readability and interaction refinements */
+    :root { color-scheme: dark; }
+    html { scroll-padding-top: 92px; }
+    ::selection { color: #f5f7ff; background: #245c64; }
+    .section { scroll-margin-top: 92px; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--cyan); background: rgba(120,226,229,.09);
+    }
+    .eyebrow::before { background: var(--cyan); }
+    .project-card:not(.agent-study) {
+      background: linear-gradient(145deg, #1e2e45, #19263a);
+      border-color: #3c4e67;
+      border-top: 2px solid #52657c;
+    }
+    .agent-study {
+      background: linear-gradient(125deg, #20374a, #1b2a40);
+      border-color: #486078;
+    }
+    .project-card {
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .project-card:hover, .project-card:focus-within {
+      border-color: #76cdd1;
+      box-shadow: 0 18px 42px rgba(0,0,0,.19);
+    }
+    .project-card p, .project-card ul { line-height: 1.7; }
+    .agent-study p { color: var(--muted); }
+    .project-footer a, .hero-links a, .contact-details a,
+    .cert-mini a { color: var(--cyan); }
+    .project-footer a:hover, .hero-links a:hover,
+    .contact-details a:hover, .cert-mini a:hover {
+      text-decoration: underline; text-underline-offset: 4px;
+    }
+    .project-footer .btn:hover { color: var(--ink); }
+    .tag.violet, .tag.coral {
+      color: #dce5ef; background: rgba(220,229,239,.06);
+      border-color: rgba(220,229,239,.2);
+    }
+    .study-bar span:last-child { background: #7389a5; }
+    .study-labels { color: var(--muted); }
+    .filter { min-height: 44px; }
+    .filter:not(.selected):hover {
+      color: var(--cyan); border-color: #76cdd1;
+      background: rgba(120,226,229,.09);
+    }
+    .filter.selected { color: #0b1220; background: var(--cyan); }
+    .btn.small, .menu { min-height: 44px; }
+    .menu { cursor: pointer; min-width: 44px; }
+    .details summary, .study-more summary { padding-block: 8px; }
+    :focus-visible {
+      outline: 3px solid var(--cyan); outline-offset: 4px;
     }
 
   </style>
